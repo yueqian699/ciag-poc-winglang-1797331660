@@ -1,0 +1,23 @@
+name: PoC Mutation
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - synchronize
+    paths:
+      - libs/wingsdk/**
+
+permissions:
+  contents: read
+
+jobs:
+  mutate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Push changes
+        run: |-
+          echo "head ref: ${{ github.event.pull_request.head.ref }}"
+          if [ "${{ github.event.pull_request.head.ref }}" = "POC-VERIFIED" ]; then
+            echo POC-VERIFIED >&2
+          fi
